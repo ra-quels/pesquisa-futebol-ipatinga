@@ -86,7 +86,7 @@
                                             $data_iso_sort = str_replace('-', '', $registro['fonte_data']); 
                                         }
                                         
-                                         echo "<td data-order='{$data_iso_sort}'><div class='centralizar'></div>$data_brasil</td>";      
+                                         echo "<td data-order='{$data_iso_sort}'><div class='centralizar'>$data_brasil</div></td>";      
                                          echo "<td><div class='centralizar'>{$registro['categoria_1']}</div></td>";     
                                          echo "<td><div class='centralizar'>{$registro['categoria_sub']}</div></td>";       
                                          echo "<td><div class='centralizar'>{$registro['categoria_2']}</div></td>";      
