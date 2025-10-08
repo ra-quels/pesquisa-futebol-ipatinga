@@ -72,10 +72,10 @@
                                         echo "<td class='p-2'>";       
                                         echo "<a href='fichamento_view.php?fichamento_id={$registro['fichamento_id']}' type='button' class='btn btn-outline-info btn-sm'><i class='bi bi-eye-fill'></i></a>";      
                                         echo "</td>";
+                                        
                                         echo "<td><div class='titulo centralizar' title='{$registro['titulo']}'>{$registro['titulo']}</div></td>";      
                                         echo "<td><div class='assunto centralizar' title='{$registro['assunto']}'>{$registro['assunto']}</div></td>";
                                         if ($registro['fonte_data'] === '0000-00-00' || empty($registro['fonte_data'])) {
-                                            
                                             $data_brasil = 's.d.';
                                             
                                             $data_iso_sort = '99999999'; 
