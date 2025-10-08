@@ -2,14 +2,28 @@ $(document).ready(function() {
     $.extend( $.fn.dataTable.ext.type.order, {
         "custom-text-pre": function ( data ) {
             
-            if (data === null || data === undefined || String(data).trim() === '') {
+            // 1. Remove todas as tags HTML (necessário para colunas com <div> vazia)
+            let rawData = String(data).replace( /(<([^>]+)>)/ig, '' ); 
+            
+            // 2. Trata Nulos/Vazios: Retorna uma string que será ordenada por último
+            if (rawData === null || rawData === undefined || rawData.trim() === '') {
+                // 'zzzzz' garante que o vazio fique no final, após qualquer letra ou número.
                 return 'zzzzzzzzzzzzzz'; 
             }
             
-            let cleaned = String(data)
+            // 3. Limpeza para Ordenação:
+            let cleaned = rawData
+                // a) Remove acentuação e converte para minúsculas
                 .normalize("NFD").replace(/[\u0300-\u036f]/g, "") 
                 .toLowerCase()
-                .replace(/^["'.,\s]+/, ''); 
+                
+                // b) Remove caracteres de pontuação/aspas no início (ex: ' "Título' -> 'Título')
+                .replace(/^["'.,\s]+/, '')
+                
+                // c) TRATAMENTO CRÍTICO (Prioridade de ordenação): 
+                // Se o texto começar com um número, adicione um prefixo (como '00000') para 
+                // garantir que ele seja ordenado DEPOIS das letras. Letras (a-z) < Números (0-9) neste caso.
+                .replace(/^(\d+)/, 'z$1'); 
 
             return cleaned;
         }
